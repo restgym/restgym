@@ -4,7 +4,7 @@ A flexible infrastructure for empirical assessment of automated REST API black-b
 
 ---
 
-RESTgym is an infrastructure designed for the empirical assessment of REST API testing tools, aimed at simplifying the validation of these tools and facilitating performance comparison with competitor state-of-the-art tools. It includes a collection of Docker images for 11 benchmark REST APIs, as well as Docker images for 6 state-of-the-art tools, that can be extended with supplementary APIs and tools.
+RESTgym is an infrastructure designed for the empirical assessment of REST API testing tools, aimed at simplifying the validation of these tools and facilitating performance comparison with competitor state-of-the-art tools. It includes a collection of Docker images for 17 benchmark REST APIs, as well as Docker images for 9 state-of-the-art tools, that can be extended with supplementary APIs and tools.
 
 
 ### Features
@@ -21,26 +21,46 @@ RESTgym is an infrastructure designed for the empirical assessment of REST API t
 
 #### Tools (in alphabetic order)
 - ARAT-RL
+- CATS
 - DeepREST
+- EvoMaster
 - MoREST
+- RESTest
 - RESTler
 - RestTestGen
 - Schemathesis
 
 #### APIs (in alphabetic order)
 - Blog
+- ERC20
 - Features Service
+- Flight Search
 - Genome Nexus
-- LangaugeTool
+- Gestao Hospital
+- Kafka REST Proxy
+- LanguageTool
 - Market
 - NCS
+- Notebook Manager
 - Person Controller
+- Pet Clinic
 - Project Tracking System
 - REST Countries
 - SCS
 - User Management
 
 ### Changelog
+
+#### Version 2.1.0
+- Added six APIs: ERC20, Flight Search, Gestao Hospital, Kafka REST Proxy, Notebook Manager and Pet Clinic.
+- Updated Blog: new Dockerfile, entrypoint and specification.
+- Added three tools: CATS, EvoMaster and RESTest.
+- Updated RestTestGen to 25.12 and Schemathesis to 4.30.0.
+- The verification of the data now distinguishes errors from warnings.
+- The aggregated results are now computed both on the time budget and on the request budget, in two CSV files.
+- The logs of the containers are now saved also when a run fails.
+- Some combinations of API and tool that are known to crash are now skipped.
+- Added JaCoCo 0.8.12.
 
 #### Version 2.0.1
 - Added `TIME_BUDGET` (in minutes) and `HOST` env variables support for future use.
@@ -59,6 +79,21 @@ RESTgym is an infrastructure designed for the empirical assessment of REST API t
 ### Requirements
 - Linux or macOS operating systems. RESTgym has been tested on Ubuntu 22.04, Ubuntu 24.04, and macOS 26.1.
 - Docker.
+- Git, with an SSH key registered on GitHub to download the submodules.
+
+### Download
+
+Some APIs and tools are Git submodules. Clone the repository together with them:
+
+```
+git clone --recurse-submodules git@github.com:restgym/restgym.git
+```
+
+If you have already cloned the repository without the submodules, download them with:
+
+```
+git submodule update --init
+```
 
 ### Configuration
 
@@ -87,7 +122,7 @@ enabled: true
 
 Set `enabled` to `false` if you want to exclude and API or a tool from the experiment.
 
-By default, only two tools (DeepREST and RESTler) and two APIs (Market and SCS) are enabled to facilitate low-resource consumption dry run of experiments.
+By default, seven tools (CATS, DeepREST, EvoMaster, RESTest, RESTler, RestTestGen and Schemathesis) and nine APIs (Blog, ERC20, Flight Search, Gestao Hospital, Kafka REST Proxy, Market, Notebook Manager, Pet Clinic and SCS) are enabled. For a dry run with a low consumption of resources, leave only a few of them enabled.
 
 ### Usage
 
